@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  inventory_frontend:
+    image: 441336081314.dkr.ecr.ap-south-1.amazonaws.com/inventory_frontend:latest
+    container_name: inventory_frontend
+    privileged: true
+    working_dir: /app
+    ports:
+      - "4004:3000"
+    restart: unless-stopped
+    networks:
+      - usp_inventory
+
+networks:
+  usp_inventory:
+    driver: bridge
